@@ -1,0 +1,247 @@
+{
+  "boxcox_lambda": 0.15592551904077476,
+  "decomposition": [
+    {
+      "scale": "giờ, chu kỳ 24h",
+      "method": "Cổ điển – cộng",
+      "RVR (thang gốc)": 0.1723,
+      "F_T": 0.8267,
+      "F_S": 0.0304,
+      "điểm bị mất ở 2 đầu": 24
+    },
+    {
+      "scale": "giờ, chu kỳ 24h",
+      "method": "Cổ điển – nhân",
+      "RVR (thang gốc)": 0.171,
+      "F_T": 0.7767,
+      "F_S": 0.0385,
+      "điểm bị mất ở 2 đầu": 24
+    },
+    {
+      "scale": "giờ, chu kỳ 24h",
+      "method": "STL (thang gốc)",
+      "RVR (thang gốc)": 0.392,
+      "F_T": 0.6026,
+      "F_S": 0.036,
+      "điểm bị mất ở 2 đầu": 0
+    },
+    {
+      "scale": "giờ, chu kỳ 24h",
+      "method": "STL (thang Box–Cox)",
+      "RVR (thang gốc)": 0.2771,
+      "F_T": 0.6896,
+      "F_S": 0.0794,
+      "điểm bị mất ở 2 đầu": 0
+    },
+    {
+      "scale": "ngày, chu kỳ 365 ngày",
+      "method": "Cổ điển – cộng",
+      "RVR (thang gốc)": 0.6749,
+      "F_T": 0.0101,
+      "F_S": 0.3201,
+      "điểm bị mất ở 2 đầu": 364
+    },
+    {
+      "scale": "ngày, chu kỳ 365 ngày",
+      "method": "Cổ điển – nhân",
+      "RVR (thang gốc)": 0.6817,
+      "F_T": 0.0163,
+      "F_S": 0.2485,
+      "điểm bị mất ở 2 đầu": 364
+    },
+    {
+      "scale": "ngày, chu kỳ 365 ngày",
+      "method": "STL (thang gốc)",
+      "RVR (thang gốc)": 0.9125,
+      "F_T": 0.0007,
+      "F_S": 0.0871,
+      "điểm bị mất ở 2 đầu": 0
+    },
+    {
+      "scale": "ngày, chu kỳ 365 ngày",
+      "method": "STL (thang Box–Cox)",
+      "RVR (thang gốc)": 0.7182,
+      "F_T": 0.0176,
+      "F_S": 0.269,
+      "điểm bị mất ở 2 đầu": 0
+    }
+  ],
+  "stl_daily_resid_var_by_year": {
+    "STL mặc định (seasonal_deg=1)": {
+      "2013": 0.024,
+      "2014": 3.129,
+      "2015": 2.834,
+      "2016": 1.133,
+      "2017": 0.019
+    },
+    "STL seasonal_deg=0": {
+      "2013": 1.969,
+      "2014": 2.109,
+      "2015": 1.296,
+      "2016": 1.86,
+      "2017": 3.201
+    }
+  },
+  "stl_daily_seasonal_amplitude_by_season_bc": {
+    "Xuân": 0.341,
+    "Hè": 0.351,
+    "Thu": 0.623,
+    "Đông": 0.976
+  },
+  "n_time_features": 26,
+  "holiday_hours": 2040,
+  "first_spring_festival_days": [
+    "2014-01-31",
+    "2015-02-19",
+    "2016-02-08",
+    "2017-01-28"
+  ],
+  "event_effects": {
+    "is_holiday": {
+      "median_1": 63.0,
+      "median_0": 58.0,
+      "mean_1": 92.24805,
+      "mean_0": 82.25319,
+      "MWU_p": 0.00062,
+      "n_1": 2040.0
+    },
+    "is_weekend": {
+      "median_1": 61.0,
+      "median_0": 58.0,
+      "mean_1": 87.44398,
+      "mean_0": 80.98743,
+      "MWU_p": 0.0,
+      "n_1": 10032.0
+    },
+    "event_control": {
+      "median_1": 17.0,
+      "median_0": 60.0,
+      "mean_1": 31.31712,
+      "mean_0": 83.73157,
+      "MWU_p": 0.0,
+      "n_1": 600.0
+    },
+    "heating_season": {
+      "median_1": 60.0,
+      "median_0": 58.0,
+      "mean_1": 96.5102,
+      "mean_0": 76.03896,
+      "MWU_p": 0.23908,
+      "n_1": 11640.0
+    },
+    "new_year_eve_fireworks": {
+      "median_1": 153.5,
+      "median_0": 58.16667,
+      "mean_1": 255.26923,
+      "mean_0": 82.57858,
+      "MWU_p": 0.0,
+      "n_1": 52.0
+    }
+  },
+  "stl_resid_sigma_mad": 0.4592713413190082,
+  "stl_resid_kurtosis": 6.993255992838723,
+  "deseason_orig_skew": 2.2755136495805264,
+  "ae_train_mse_last": 0.00879114229658541,
+  "ae_val_mse": 0.010826274752616882,
+  "anomaly_native_counts": {
+    "zscore (|z|>3)": 619,
+    "isolation_forest (contamination=1%)": 351,
+    "stl_residual (>3 sigma_MAD)": 4393,
+    "autoencoder (> p99 huấn luyện)": 440
+  },
+  "anomaly_budget_counts": {
+    "zscore": 351,
+    "isolation_forest": 351,
+    "stl_residual": 351,
+    "autoencoder": 351
+  },
+  "anomaly_jaccard": {
+    "zscore": {
+      "zscore": 1.0,
+      "isolation_forest": 0.0901,
+      "stl_residual": 0.0588,
+      "autoencoder": 0.0101
+    },
+    "isolation_forest": {
+      "zscore": 0.0901,
+      "isolation_forest": 1.0,
+      "stl_residual": 0.0339,
+      "autoencoder": 0.0324
+    },
+    "stl_residual": {
+      "zscore": 0.0588,
+      "isolation_forest": 0.0339,
+      "stl_residual": 1.0,
+      "autoencoder": 0.0431
+    },
+    "autoencoder": {
+      "zscore": 0.0101,
+      "isolation_forest": 0.0324,
+      "stl_residual": 0.0431,
+      "autoencoder": 1.0
+    }
+  },
+  "anomaly_score_spearman": {
+    "zscore": {
+      "zscore": 1.0,
+      "isolation_forest": 0.5013,
+      "stl_residual": 0.1658,
+      "autoencoder": 0.1297
+    },
+    "isolation_forest": {
+      "zscore": 0.5013,
+      "isolation_forest": 1.0,
+      "stl_residual": 0.2039,
+      "autoencoder": 0.423
+    },
+    "stl_residual": {
+      "zscore": 0.1658,
+      "isolation_forest": 0.2039,
+      "stl_residual": 1.0,
+      "autoencoder": 0.4109
+    },
+    "autoencoder": {
+      "zscore": 0.1297,
+      "isolation_forest": 0.423,
+      "stl_residual": 0.4109,
+      "autoencoder": 1.0
+    }
+  },
+  "anomaly_votes_ge2": 164,
+  "anomaly_votes_ge3": 7,
+  "anomaly_votes_all4": 0,
+  "anomaly_profile": {
+    "zscore": {
+      "median_PM2.5": 427.0,
+      "share_high_resid_%": 89.174,
+      "share_winter_%": 77.778,
+      "share_fireworks_window": 10.0
+    },
+    "isolation_forest": {
+      "median_PM2.5": 12.0,
+      "share_high_resid_%": 27.066,
+      "share_winter_%": 59.544,
+      "share_fireworks_window": 0.0
+    },
+    "stl_residual": {
+      "median_PM2.5": 10.0,
+      "share_high_resid_%": 27.35,
+      "share_winter_%": 40.171,
+      "share_fireworks_window": 10.0
+    },
+    "autoencoder": {
+      "median_PM2.5": 17.255,
+      "share_high_resid_%": 31.054,
+      "share_winter_%": 27.635,
+      "share_fireworks_window": 0.0
+    }
+  },
+  "strong_by_month": {
+    "1": 2,
+    "2": 1,
+    "5": 1,
+    "6": 1,
+    "12": 2
+  },
+  "strong_in_fireworks_window": 0
+}
