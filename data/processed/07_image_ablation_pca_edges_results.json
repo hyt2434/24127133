@@ -1,0 +1,626 @@
+{
+  "n_train": 6000,
+  "n_test": 2992,
+  "ablation_cumulative": [
+    {
+      "cấu hình": "B0: baseline (32, NEAREST, RGB thô)",
+      "EVR_PCA100": 0.7578,
+      "LR_acc": 0.5401,
+      "LR_F1": 0.5311,
+      "LR_iter": 218,
+      "kNN_acc": 0.4856,
+      "kNN_F1": 0.456,
+      "time_s": 1.2
+    },
+    {
+      "cấu hình": "B1: + nội suy INTER_AREA",
+      "EVR_PCA100": 0.8961,
+      "LR_acc": 0.5455,
+      "LR_F1": 0.5363,
+      "LR_iter": 252,
+      "kNN_acc": 0.498,
+      "kNN_F1": 0.4718,
+      "time_s": 1.6
+    },
+    {
+      "cấu hình": "B2: + kích thước 64×64",
+      "EVR_PCA100": 0.8424,
+      "LR_acc": 0.5458,
+      "LR_F1": 0.5234,
+      "LR_iter": 97,
+      "kNN_acc": 0.4987,
+      "kNN_F1": 0.4711,
+      "time_s": 2.4
+    },
+    {
+      "cấu hình": "B3: + Z-score theo kênh",
+      "EVR_PCA100": 0.8405,
+      "LR_acc": 0.5461,
+      "LR_F1": 0.5367,
+      "LR_iter": 251,
+      "kNN_acc": 0.4896,
+      "kNN_F1": 0.4603,
+      "time_s": 3.7
+    },
+    {
+      "cấu hình": "B4: + augmentation (pipeline)",
+      "EVR_PCA100": 0.845,
+      "LR_acc": 0.5434,
+      "LR_F1": 0.5337,
+      "LR_iter": 266,
+      "kNN_acc": 0.495,
+      "kNN_F1": 0.4708,
+      "time_s": 11.0
+    }
+  ],
+  "ablation_ofat": [
+    {
+      "yếu tố": "Kích thước",
+      "lựa chọn": "32×32",
+      "EVR_PCA100": 0.8948,
+      "LR_acc": 0.5491,
+      "LR_F1": 0.5395,
+      "LR_iter": 199,
+      "kNN_acc": 0.4916,
+      "kNN_F1": 0.4634
+    },
+    {
+      "yếu tố": "Kích thước",
+      "lựa chọn": "64×64 (R)",
+      "EVR_PCA100": 0.8405,
+      "LR_acc": 0.5461,
+      "LR_F1": 0.5367,
+      "LR_iter": 251,
+      "kNN_acc": 0.4896,
+      "kNN_F1": 0.4603
+    },
+    {
+      "yếu tố": "Kích thước",
+      "lựa chọn": "96×96",
+      "EVR_PCA100": 0.8119,
+      "LR_acc": 0.5445,
+      "LR_F1": 0.535,
+      "LR_iter": 281,
+      "kNN_acc": 0.4906,
+      "kNN_F1": 0.4617
+    },
+    {
+      "yếu tố": "Nội suy",
+      "lựa chọn": "NEAREST",
+      "EVR_PCA100": 0.7371,
+      "LR_acc": 0.5434,
+      "LR_F1": 0.5332,
+      "LR_iter": 242,
+      "kNN_acc": 0.4823,
+      "kNN_F1": 0.4538
+    },
+    {
+      "yếu tố": "Nội suy",
+      "lựa chọn": "AREA (R)",
+      "EVR_PCA100": 0.8405,
+      "LR_acc": 0.5461,
+      "LR_F1": 0.5367,
+      "LR_iter": 251,
+      "kNN_acc": 0.4896,
+      "kNN_F1": 0.4603
+    },
+    {
+      "yếu tố": "Không gian màu",
+      "lựa chọn": "RGB (R)",
+      "EVR_PCA100": 0.8405,
+      "LR_acc": 0.5461,
+      "LR_F1": 0.5367,
+      "LR_iter": 251,
+      "kNN_acc": 0.4896,
+      "kNN_F1": 0.4603
+    },
+    {
+      "yếu tố": "Không gian màu",
+      "lựa chọn": "Gray",
+      "EVR_PCA100": 0.8453,
+      "LR_acc": 0.4195,
+      "LR_F1": 0.4092,
+      "LR_iter": 133,
+      "kNN_acc": 0.4057,
+      "kNN_F1": 0.3818
+    },
+    {
+      "yếu tố": "Không gian màu",
+      "lựa chọn": "HSV",
+      "EVR_PCA100": 0.7793,
+      "LR_acc": 0.5231,
+      "LR_F1": 0.511,
+      "LR_iter": 224,
+      "kNN_acc": 0.5127,
+      "kNN_F1": 0.4859
+    },
+    {
+      "yếu tố": "Không gian màu",
+      "lựa chọn": "LAB",
+      "EVR_PCA100": 0.8393,
+      "LR_acc": 0.5531,
+      "LR_F1": 0.5458,
+      "LR_iter": 229,
+      "kNN_acc": 0.5595,
+      "kNN_F1": 0.5479
+    },
+    {
+      "yếu tố": "Chuẩn hoá",
+      "lựa chọn": "không (0–255)",
+      "EVR_PCA100": 0.8424,
+      "LR_acc": 0.5458,
+      "LR_F1": 0.5234,
+      "LR_iter": 97,
+      "kNN_acc": 0.4987,
+      "kNN_F1": 0.4711
+    },
+    {
+      "yếu tố": "Chuẩn hoá",
+      "lựa chọn": "Min–Max [0,1]",
+      "EVR_PCA100": 0.8424,
+      "LR_acc": 0.5461,
+      "LR_F1": 0.5367,
+      "LR_iter": 106,
+      "kNN_acc": 0.4987,
+      "kNN_F1": 0.4711
+    },
+    {
+      "yếu tố": "Chuẩn hoá",
+      "lựa chọn": "Min–Max [-1,1]",
+      "EVR_PCA100": 0.8424,
+      "LR_acc": 0.5458,
+      "LR_F1": 0.5364,
+      "LR_iter": 177,
+      "kNN_acc": 0.4987,
+      "kNN_F1": 0.4711
+    },
+    {
+      "yếu tố": "Chuẩn hoá",
+      "lựa chọn": "Z toàn cục",
+      "EVR_PCA100": 0.8424,
+      "LR_acc": 0.5455,
+      "LR_F1": 0.5359,
+      "LR_iter": 255,
+      "kNN_acc": 0.4987,
+      "kNN_F1": 0.4711
+    },
+    {
+      "yếu tố": "Chuẩn hoá",
+      "lựa chọn": "Z theo kênh (R)",
+      "EVR_PCA100": 0.8405,
+      "LR_acc": 0.5461,
+      "LR_F1": 0.5367,
+      "LR_iter": 251,
+      "kNN_acc": 0.4896,
+      "kNN_F1": 0.4603
+    },
+    {
+      "yếu tố": "Chuẩn hoá",
+      "lựa chọn": "Z theo từng ảnh",
+      "EVR_PCA100": 0.7588,
+      "LR_acc": 0.5294,
+      "LR_F1": 0.5179,
+      "LR_iter": 173,
+      "kNN_acc": 0.5414,
+      "kNN_F1": 0.5327
+    },
+    {
+      "yếu tố": "Tăng cường",
+      "lựa chọn": "không (R)",
+      "EVR_PCA100": 0.8405,
+      "LR_acc": 0.5461,
+      "LR_F1": 0.5367,
+      "LR_iter": 251,
+      "kNN_acc": 0.4896,
+      "kNN_F1": 0.4603
+    },
+    {
+      "yếu tố": "Tăng cường",
+      "lựa chọn": "chỉ lật ngang",
+      "EVR_PCA100": 0.8384,
+      "LR_acc": 0.5445,
+      "LR_F1": 0.5346,
+      "LR_iter": 246,
+      "kNN_acc": 0.5023,
+      "kNN_F1": 0.4778
+    },
+    {
+      "yếu tố": "Tăng cường",
+      "lựa chọn": "chỉ độ sáng/tương phản",
+      "EVR_PCA100": 0.8457,
+      "LR_acc": 0.5421,
+      "LR_F1": 0.5323,
+      "LR_iter": 275,
+      "kNN_acc": 0.505,
+      "kNN_F1": 0.4797
+    },
+    {
+      "yếu tố": "Tăng cường",
+      "lựa chọn": "pipeline 6 phép",
+      "EVR_PCA100": 0.845,
+      "LR_acc": 0.5434,
+      "LR_F1": 0.5337,
+      "LR_iter": 266,
+      "kNN_acc": 0.495,
+      "kNN_F1": 0.4708
+    }
+  ],
+  "mcnemar": [
+    {
+      "bộ phân loại": "LR",
+      "so sánh (A → B)": "B0 → R (resize+chuẩn hoá)",
+      "A sai, B đúng": 119,
+      "A đúng, B sai": 101,
+      "χ²": 1.313636,
+      "p": 0.251737
+    },
+    {
+      "bộ phân loại": "LR",
+      "so sánh (A → B)": "R → B4 (+augmentation)",
+      "A sai, B đúng": 81,
+      "A đúng, B sai": 89,
+      "χ²": 0.288235,
+      "p": 0.591354
+    },
+    {
+      "bộ phân loại": "LR",
+      "so sánh (A → B)": "RGB → Gray",
+      "A sai, B đúng": 190,
+      "A đúng, B sai": 569,
+      "χ²": 188.252964,
+      "p": 0.0
+    },
+    {
+      "bộ phân loại": "LR",
+      "so sánh (A → B)": "Z theo kênh → Z theo ảnh",
+      "A sai, B đúng": 146,
+      "A đúng, B sai": 196,
+      "χ²": 7.020468,
+      "p": 0.008058
+    },
+    {
+      "bộ phân loại": "LR",
+      "so sánh (A → B)": "không chuẩn hoá → Z theo kênh",
+      "A sai, B đúng": 80,
+      "A đúng, B sai": 79,
+      "χ²": 0.0,
+      "p": 1.0
+    },
+    {
+      "bộ phân loại": "kNN",
+      "so sánh (A → B)": "B0 → R (resize+chuẩn hoá)",
+      "A sai, B đúng": 147,
+      "A đúng, B sai": 135,
+      "χ²": 0.429078,
+      "p": 0.512442
+    },
+    {
+      "bộ phân loại": "kNN",
+      "so sánh (A → B)": "R → B4 (+augmentation)",
+      "A sai, B đúng": 184,
+      "A đúng, B sai": 168,
+      "χ²": 0.639205,
+      "p": 0.423999
+    },
+    {
+      "bộ phân loại": "kNN",
+      "so sánh (A → B)": "RGB → Gray",
+      "A sai, B đúng": 147,
+      "A đúng, B sai": 398,
+      "χ²": 114.678899,
+      "p": 0.0
+    },
+    {
+      "bộ phân loại": "kNN",
+      "so sánh (A → B)": "Z theo kênh → Z theo ảnh",
+      "A sai, B đúng": 475,
+      "A đúng, B sai": 320,
+      "χ²": 29.831447,
+      "p": 0.0
+    },
+    {
+      "bộ phân loại": "kNN",
+      "so sánh (A → B)": "không chuẩn hoá → Z theo kênh",
+      "A sai, B đúng": 29,
+      "A đúng, B sai": 56,
+      "χ²": 7.952941,
+      "p": 0.004801
+    }
+  ],
+  "dedup_experiment": {
+    "n_leak_test": 31,
+    "n_leak_train_added": 41,
+    "table": [
+      {
+        "bộ phân loại": "LR",
+        "train": "có ảnh trùng trong train",
+        "acc trên ảnh test bị rò rỉ": 0.8065,
+        "acc trên ảnh test còn lại": 0.5453,
+        "acc toàn bộ test": 0.548
+      },
+      {
+        "bộ phân loại": "LR",
+        "train": "đã khử trùng lặp",
+        "acc trên ảnh test bị rò rỉ": 0.8065,
+        "acc trên ảnh test còn lại": 0.544,
+        "acc toàn bộ test": 0.5467
+      },
+      {
+        "bộ phân loại": "kNN",
+        "train": "có ảnh trùng trong train",
+        "acc trên ảnh test bị rò rỉ": 0.7097,
+        "acc trên ảnh test còn lại": 0.4897,
+        "acc toàn bộ test": 0.492
+      },
+      {
+        "bộ phân loại": "kNN",
+        "train": "đã khử trùng lặp",
+        "acc trên ảnh test bị rò rỉ": 0.6129,
+        "acc trên ảnh test còn lại": 0.488,
+        "acc toàn bộ test": 0.4893
+      }
+    ]
+  },
+  "pca_full_n": 13911,
+  "pca_components_needed": {
+    "90%": 109,
+    "95%": 280,
+    "99%": 847
+  },
+  "pca_first_components_evr": [
+    0.28529998660087585,
+    0.1542000025510788,
+    0.07119999825954437,
+    0.04149999842047691,
+    0.03849999979138374
+  ],
+  "tsne_time_s": 32.1,
+  "pca_separability": {
+    "silhouette PCA-2": -0.0446,
+    "silhouette PCA-3": -0.0307,
+    "silhouette PCA-50": -0.0061,
+    "silhouette t-SNE 2D": -0.0319
+  },
+  "tsne_silhouette_by_class": {
+    "buildings": -0.2422,
+    "sea": -0.2206,
+    "street": -0.1507,
+    "glacier": 0.0246,
+    "mountain": 0.0484,
+    "forest": 0.3272
+  },
+  "pca_k_vs_f1": [
+    {
+      "k": 2,
+      "F1-macro (5-fold CV)": 0.3251,
+      "std": 0.0079
+    },
+    {
+      "k": 3,
+      "F1-macro (5-fold CV)": 0.3708,
+      "std": 0.0053
+    },
+    {
+      "k": 10,
+      "F1-macro (5-fold CV)": 0.487,
+      "std": 0.0109
+    },
+    {
+      "k": 50,
+      "F1-macro (5-fold CV)": 0.534,
+      "std": 0.006
+    },
+    {
+      "k": 109,
+      "F1-macro (5-fold CV)": 0.5398,
+      "std": 0.0087
+    },
+    {
+      "k": 280,
+      "F1-macro (5-fold CV)": 0.5356,
+      "std": 0.0089
+    }
+  ],
+  "edge_time_s": 17.5,
+  "edge_anova": [
+    {
+      "phương pháp": "Sobel T=100",
+      "ED trung bình": 0.370528,
+      "F (ANOVA)": 2202.135324,
+      "p (ANOVA)": 0.0,
+      "η²": 0.441918,
+      "Levene p": 1.4e-05,
+      "Welch F": 2118.041739,
+      "Welch p": 0.0,
+      "Kruskal p": 0.0,
+      "lớp cao nhất": "forest",
+      "lớp thấp nhất": "mountain"
+    },
+    {
+      "phương pháp": "Sobel T=200",
+      "ED trung bình": 0.184645,
+      "F (ANOVA)": 1884.927034,
+      "p (ANOVA)": 0.0,
+      "η²": 0.403977,
+      "Levene p": 0.0,
+      "Welch F": 1784.229764,
+      "Welch p": 0.0,
+      "Kruskal p": 0.0,
+      "lớp cao nhất": "forest",
+      "lớp thấp nhất": "mountain"
+    },
+    {
+      "phương pháp": "Prewitt T=75",
+      "ED trung bình": 0.36396,
+      "F (ANOVA)": 2186.470693,
+      "p (ANOVA)": 0.0,
+      "η²": 0.440158,
+      "Levene p": 0.000344,
+      "Welch F": 2096.629318,
+      "Welch p": 0.0,
+      "Kruskal p": 0.0,
+      "lớp cao nhất": "forest",
+      "lớp thấp nhất": "mountain"
+    },
+    {
+      "phương pháp": "Prewitt T=150",
+      "ED trung bình": 0.178054,
+      "F (ANOVA)": 1853.420336,
+      "p (ANOVA)": 0.0,
+      "η²": 0.399925,
+      "Levene p": 0.0,
+      "Welch F": 1781.915289,
+      "Welch p": 0.0,
+      "Kruskal p": 0.0,
+      "lớp cao nhất": "forest",
+      "lớp thấp nhất": "mountain"
+    },
+    {
+      "phương pháp": "Canny (50,150)",
+      "ED trung bình": 0.22608,
+      "F (ANOVA)": 1955.309564,
+      "p (ANOVA)": 0.0,
+      "η²": 0.412834,
+      "Levene p": 0.0,
+      "Welch F": 2693.516658,
+      "Welch p": 0.0,
+      "Kruskal p": 0.0,
+      "lớp cao nhất": "forest",
+      "lớp thấp nhất": "mountain"
+    },
+    {
+      "phương pháp": "Canny (100,200)",
+      "ED trung bình": 0.186268,
+      "F (ANOVA)": 2218.616728,
+      "p (ANOVA)": 0.0,
+      "η²": 0.443757,
+      "Levene p": 0.0,
+      "Welch F": 2283.420861,
+      "Welch p": 0.0,
+      "Kruskal p": 0.0,
+      "lớp cao nhất": "forest",
+      "lớp thấp nhất": "mountain"
+    }
+  ],
+  "edge_density_by_class": {
+    "buildings": {
+      "Sobel T=100": 0.417,
+      "Sobel T=200": 0.2374,
+      "Prewitt T=75": 0.4146,
+      "Prewitt T=150": 0.233,
+      "Canny (50,150)": 0.2295,
+      "Canny (100,200)": 0.2005
+    },
+    "forest": {
+      "Sobel T=100": 0.5843,
+      "Sobel T=200": 0.295,
+      "Prewitt T=75": 0.5713,
+      "Prewitt T=150": 0.2806,
+      "Canny (50,150)": 0.3325,
+      "Canny (100,200)": 0.295
+    },
+    "glacier": {
+      "Sobel T=100": 0.307,
+      "Sobel T=200": 0.1358,
+      "Prewitt T=75": 0.2996,
+      "Prewitt T=150": 0.1298,
+      "Canny (50,150)": 0.2086,
+      "Canny (100,200)": 0.1611
+    },
+    "mountain": {
+      "Sobel T=100": 0.244,
+      "Sobel T=200": 0.0995,
+      "Prewitt T=75": 0.2368,
+      "Prewitt T=150": 0.0942,
+      "Canny (50,150)": 0.1759,
+      "Canny (100,200)": 0.1304
+    },
+    "sea": {
+      "Sobel T=100": 0.2634,
+      "Sobel T=200": 0.1147,
+      "Prewitt T=75": 0.2578,
+      "Prewitt T=150": 0.1105,
+      "Canny (50,150)": 0.1761,
+      "Canny (100,200)": 0.1329
+    },
+    "street": {
+      "Sobel T=100": 0.4256,
+      "Sobel T=200": 0.2372,
+      "Prewitt T=75": 0.4217,
+      "Prewitt T=150": 0.2318,
+      "Canny (50,150)": 0.2407,
+      "Canny (100,200)": 0.2058
+    }
+  },
+  "tukey_canny_not_significant": [
+    "buildings–street",
+    "mountain–sea"
+  ],
+  "edge_only_classifier": {
+    "f1_macro_mean": 0.4961378546169561,
+    "f1_macro_std": 0.009071210875301588,
+    "acc_mean": 0.5049245276536474,
+    "chance": 0.16666666666666666
+  },
+  "final_pipeline": [
+    {
+      "đặc trưng": "B0: baseline (32, NEAREST, RGB thô)",
+      "LR_acc": 0.5401,
+      "LR_F1": 0.5311,
+      "kNN_acc": 0.4856,
+      "kNN_F1": 0.456
+    },
+    {
+      "đặc trưng": "pixel LAB (PCA-100)",
+      "LR_acc": 0.5531,
+      "LR_F1": 0.5458,
+      "kNN_acc": 0.4428,
+      "kNN_F1": 0.4185
+    },
+    {
+      "đặc trưng": "đặc trưng thủ công (32 chiều)",
+      "LR_acc": 0.6213,
+      "LR_F1": 0.6194,
+      "kNN_acc": 0.5475,
+      "kNN_F1": 0.546
+    },
+    {
+      "đặc trưng": "kết hợp (132 chiều)",
+      "LR_acc": 0.6638,
+      "LR_F1": 0.6627,
+      "kNN_acc": 0.5438,
+      "kNN_F1": 0.5219
+    }
+  ],
+  "mcnemar_final_vs_B0": [
+    {
+      "bộ phân loại": "LR",
+      "B0 sai, kết hợp đúng": 560,
+      "B0 đúng, kết hợp sai": 190,
+      "χ²": 181.548,
+      "p": 0.0
+    },
+    {
+      "bộ phân loại": "kNN",
+      "B0 sai, kết hợp đúng": 478,
+      "B0 đúng, kết hợp sai": 304,
+      "χ²": 38.272379,
+      "p": 0.0
+    }
+  ],
+  "top_confusions_LR_final": [
+    "buildings–street: 154",
+    "glacier–mountain: 133",
+    "mountain–sea: 132",
+    "glacier–sea: 127",
+    "buildings–sea: 84"
+  ],
+  "per_class_recall_LR_final": {
+    "buildings": 0.5471,
+    "forest": 0.8858,
+    "glacier": 0.6691,
+    "mountain": 0.6286,
+    "sea": 0.5647,
+    "street": 0.6874
+  }
+}
