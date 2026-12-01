@@ -1,0 +1,590 @@
+{
+  "boxcox_lambda_train": 0.16572730801095137,
+  "pacf_selected_lags": [
+    1,
+    2
+  ],
+  "p": 2,
+  "feature_counts": {
+    "lags": 2,
+    "rolling": 15,
+    "time": 11,
+    "decomp": 8,
+    "exogenous": 12
+  },
+  "n_train": 26123,
+  "n_test": 8579,
+  "ablation": [
+    {
+      "config": "Persistence (y[τ-1])",
+      "MAE": 10.358,
+      "RMSE": 19.1442,
+      "n_features": NaN,
+      "fit_s": NaN
+    },
+    {
+      "config": "Seasonal naive (y[τ-24])",
+      "MAE": 60.2931,
+      "RMSE": 90.6774,
+      "n_features": NaN,
+      "fit_s": NaN
+    },
+    {
+      "config": "RF: trễ",
+      "MAE": 10.4269,
+      "RMSE": 18.6238,
+      "n_features": 2.0,
+      "fit_s": 0.6
+    },
+    {
+      "config": "RF: + thống kê trượt",
+      "MAE": 10.3315,
+      "RMSE": 18.6382,
+      "n_features": 17.0,
+      "fit_s": 2.4
+    },
+    {
+      "config": "RF: + đặc trưng thời gian",
+      "MAE": 10.1857,
+      "RMSE": 18.4286,
+      "n_features": 28.0,
+      "fit_s": 3.2
+    },
+    {
+      "config": "RF: + phân rã (nhân quả)",
+      "MAE": 10.0807,
+      "RMSE": 18.3209,
+      "n_features": 36.0,
+      "fit_s": 4.8
+    },
+    {
+      "config": "RF: + ngoại sinh (đầy đủ)",
+      "MAE": 9.7347,
+      "RMSE": 17.8387,
+      "n_features": 48.0,
+      "fit_s": 6.1
+    },
+    {
+      "config": "RF đầy đủ, mục tiêu Box–Cox",
+      "MAE": 9.9615,
+      "RMSE": 18.145,
+      "n_features": 48.0,
+      "fit_s": NaN
+    },
+    {
+      "config": "RF đầy đủ, p = 24 thay vì p từ PACF",
+      "MAE": 9.8036,
+      "RMSE": 17.8726,
+      "n_features": 70.0,
+      "fit_s": NaN
+    }
+  ],
+  "top_importance": {
+    "lag_1": 0.4115,
+    "deseason_lag1": 0.2169,
+    "lag_2": 0.1179,
+    "deseason_lag2": 0.0754,
+    "roll6_min": 0.041,
+    "PM10_lag1": 0.0327,
+    "roll6_mean": 0.027,
+    "roll6_max": 0.0226,
+    "deseason_lag3": 0.0155,
+    "CO_lag1": 0.0029,
+    "roll24_max": 0.0026,
+    "season_expected": 0.0025,
+    "WSPM_lag1": 0.0025,
+    "NO2_lag1": 0.0022,
+    "resid_lag1": 0.0018
+  },
+  "importance_by_group": {
+    "lags": 0.5295,
+    "rolling": 0.1055,
+    "time": 0.003,
+    "decomp": 0.3152,
+    "exogenous": 0.0468
+  },
+  "full_resid_ljungbox": {
+    "1": {
+      "lb_stat": 217.8497,
+      "lb_pvalue": 0.0
+    },
+    "24": {
+      "lb_stat": 296.47399,
+      "lb_pvalue": 0.0
+    }
+  },
+  "mae_by_level": {
+    "≤35 (tốt)": 5.3,
+    "35–75": 8.35,
+    "75–150": 11.56,
+    "150–250": 16.8,
+    ">250 (nguy hại)": 26.87
+  },
+  "horizon": [
+    {
+      "h (giờ)": 1,
+      "Persistence RMSE": 19.1442,
+      "RF trễ RMSE": 18.6238,
+      "RF đầy đủ RMSE": 17.8387,
+      "Cải thiện so với persistence (%)": 6.8194,
+      "Cải thiện so với RF trễ (%)": 4.2156
+    },
+    {
+      "h (giờ)": 6,
+      "Persistence RMSE": 55.495,
+      "RF trễ RMSE": 54.1239,
+      "RF đầy đủ RMSE": 48.666,
+      "Cải thiện so với persistence (%)": 12.3056,
+      "Cải thiện so với RF trễ (%)": 10.084
+    },
+    {
+      "h (giờ)": 24,
+      "Persistence RMSE": 90.6694,
+      "RF trễ RMSE": 79.2491,
+      "RF đầy đủ RMSE": 73.2733,
+      "Cải thiện so với persistence (%)": 19.1863,
+      "Cải thiện so với RF trễ (%)": 7.5405
+    }
+  ],
+  "preprocessing_evidence": [
+    {
+      "config": "Đầy đủ — lấp bằng trạm lân cận (chọn ở chương 2)",
+      "MAE": 9.7347,
+      "RMSE": 17.8387
+    },
+    {
+      "config": "Đầy đủ — lấp bằng nội suy tuyến tính",
+      "MAE": 9.7517,
+      "RMSE": 17.8289
+    },
+    {
+      "config": "Đầy đủ — đặc trưng STL hai phía (RÒ RỈ)",
+      "MAE": 9.1899,
+      "RMSE": 17.0875
+    }
+  ],
+  "diebold_mariano": {
+    "trạm lân cận vs tuyến tính": {
+      "DM": 0.29021,
+      "p-value": 0.77166
+    },
+    "đầy đủ vs chỉ trễ": {
+      "DM": -6.08364,
+      "p-value": 0.0
+    },
+    "đầy đủ vs persistence": {
+      "DM": -6.4246,
+      "p-value": 0.0
+    },
+    "mục tiêu gốc vs Box–Cox": {
+      "DM": -2.24743,
+      "p-value": 0.02461
+    }
+  },
+  "granger_stationarity": [
+    {
+      "biến": "PM2.5",
+      "biến đổi": "Δlog",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "PM10",
+      "biến đổi": "Δlog",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "SO2",
+      "biến đổi": "Δlog",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "NO2",
+      "biến đổi": "Δlog",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "CO",
+      "biến đổi": "Δlog",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "O3",
+      "biến đổi": "Δlog",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "TEMP",
+      "biến đổi": "Δ",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "PRES",
+      "biến đổi": "Δ",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "DEWP",
+      "biến đổi": "Δ",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    },
+    {
+      "biến": "WSPM",
+      "biến đổi": "Δ",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "dừng": true
+    }
+  ],
+  "var_lag_aic": 9,
+  "var_lag_bic": 2,
+  "granger_alpha_bonferroni": 0.0005555555555555556,
+  "granger_pairwise_p": {
+    "PM2.5": {
+      "PM2.5": NaN,
+      "PM10": 0.467261,
+      "SO2": 3.2e-05,
+      "NO2": 0.0,
+      "CO": 0.06703,
+      "O3": 2.4e-05,
+      "TEMP": 0.097445,
+      "PRES": 5e-06,
+      "DEWP": 0.00043,
+      "WSPM": 0.0
+    },
+    "PM10": {
+      "PM2.5": 0.555611,
+      "PM10": NaN,
+      "SO2": 0.000124,
+      "NO2": 0.0,
+      "CO": 0.109416,
+      "O3": 0.000335,
+      "TEMP": 0.107768,
+      "PRES": 0.036783,
+      "DEWP": 0.077131,
+      "WSPM": 0.0
+    },
+    "SO2": {
+      "PM2.5": 0.0,
+      "PM10": 2.3e-05,
+      "SO2": NaN,
+      "NO2": 0.000148,
+      "CO": 0.0,
+      "O3": 0.023935,
+      "TEMP": 0.00018,
+      "PRES": 8e-06,
+      "DEWP": 0.0,
+      "WSPM": 0.0
+    },
+    "NO2": {
+      "PM2.5": 0.000183,
+      "PM10": 0.031909,
+      "SO2": 0.565894,
+      "NO2": NaN,
+      "CO": 1.1e-05,
+      "O3": 0.612681,
+      "TEMP": 0.213652,
+      "PRES": 0.0,
+      "DEWP": 1.8e-05,
+      "WSPM": 0.0
+    },
+    "CO": {
+      "PM2.5": 0.406352,
+      "PM10": 0.707732,
+      "SO2": 0.000773,
+      "NO2": 0.0,
+      "CO": NaN,
+      "O3": 0.006357,
+      "TEMP": 0.014498,
+      "PRES": 0.000104,
+      "DEWP": 8.7e-05,
+      "WSPM": 0.0
+    },
+    "O3": {
+      "PM2.5": 0.108938,
+      "PM10": 0.068799,
+      "SO2": 0.062006,
+      "NO2": 0.044933,
+      "CO": 0.221145,
+      "O3": NaN,
+      "TEMP": 0.046644,
+      "PRES": 0.00914,
+      "DEWP": 0.213438,
+      "WSPM": 1.3e-05
+    },
+    "TEMP": {
+      "PM2.5": 0.0,
+      "PM10": 0.0,
+      "SO2": 3e-06,
+      "NO2": 0.0,
+      "CO": 0.0,
+      "O3": 0.0,
+      "TEMP": NaN,
+      "PRES": 0.0,
+      "DEWP": 0.0,
+      "WSPM": 0.0
+    },
+    "PRES": {
+      "PM2.5": 0.27067,
+      "PM10": 0.542922,
+      "SO2": 0.218311,
+      "NO2": 0.0094,
+      "CO": 0.144549,
+      "O3": 0.054324,
+      "TEMP": 0.0047,
+      "PRES": NaN,
+      "DEWP": 0.107922,
+      "WSPM": 0.000836
+    },
+    "DEWP": {
+      "PM2.5": 0.796676,
+      "PM10": 0.97216,
+      "SO2": 0.001886,
+      "NO2": 0.001556,
+      "CO": 0.628284,
+      "O3": 0.178356,
+      "TEMP": 0.001345,
+      "PRES": 0.001111,
+      "DEWP": NaN,
+      "WSPM": 0.0
+    },
+    "WSPM": {
+      "PM2.5": 0.059458,
+      "PM10": 0.163016,
+      "SO2": 0.896725,
+      "NO2": 0.138459,
+      "CO": 0.031292,
+      "O3": 0.228742,
+      "TEMP": 0.264963,
+      "PRES": 0.0,
+      "DEWP": 0.002708,
+      "WSPM": NaN
+    }
+  },
+  "granger_conditional_p": {
+    "PM2.5": {
+      "PM2.5": NaN,
+      "PM10": 0.000272,
+      "SO2": 0.025126,
+      "NO2": 0.602696,
+      "CO": 0.09841,
+      "O3": 0.136453,
+      "TEMP": 0.100929,
+      "PRES": 1e-06,
+      "DEWP": 0.295591,
+      "WSPM": 0.0
+    },
+    "PM10": {
+      "PM2.5": 0.11267,
+      "PM10": NaN,
+      "SO2": 0.232744,
+      "NO2": 0.799697,
+      "CO": 0.347543,
+      "O3": 0.058727,
+      "TEMP": 0.005055,
+      "PRES": 0.012342,
+      "DEWP": 0.244404,
+      "WSPM": 0.0
+    },
+    "SO2": {
+      "PM2.5": 0.452194,
+      "PM10": 0.315874,
+      "SO2": NaN,
+      "NO2": 0.781631,
+      "CO": 0.013021,
+      "O3": 0.411037,
+      "TEMP": 0.0,
+      "PRES": 0.001426,
+      "DEWP": 0.0,
+      "WSPM": 0.0
+    },
+    "NO2": {
+      "PM2.5": 0.138006,
+      "PM10": 0.049879,
+      "SO2": 0.256198,
+      "NO2": NaN,
+      "CO": 0.152844,
+      "O3": 0.839163,
+      "TEMP": 0.136427,
+      "PRES": 0.000356,
+      "DEWP": 0.002225,
+      "WSPM": 0.0
+    },
+    "CO": {
+      "PM2.5": 0.064771,
+      "PM10": 0.043204,
+      "SO2": 0.105336,
+      "NO2": 0.251024,
+      "CO": NaN,
+      "O3": 0.231815,
+      "TEMP": 0.018344,
+      "PRES": 0.000155,
+      "DEWP": 0.010609,
+      "WSPM": 0.0
+    },
+    "O3": {
+      "PM2.5": 0.524146,
+      "PM10": 0.193739,
+      "SO2": 0.215006,
+      "NO2": 0.107711,
+      "CO": 0.937565,
+      "O3": NaN,
+      "TEMP": 0.240962,
+      "PRES": 0.285732,
+      "DEWP": 0.410844,
+      "WSPM": 0.0
+    },
+    "TEMP": {
+      "PM2.5": 0.13554,
+      "PM10": 0.20643,
+      "SO2": 0.464518,
+      "NO2": 0.495241,
+      "CO": 0.790767,
+      "O3": 4e-06,
+      "TEMP": NaN,
+      "PRES": 2e-06,
+      "DEWP": 0.00153,
+      "WSPM": 0.00063
+    },
+    "PRES": {
+      "PM2.5": 0.06774,
+      "PM10": 0.359235,
+      "SO2": 0.444848,
+      "NO2": 0.534916,
+      "CO": 0.233038,
+      "O3": 0.129672,
+      "TEMP": 0.056997,
+      "PRES": NaN,
+      "DEWP": 0.168852,
+      "WSPM": 0.037465
+    },
+    "DEWP": {
+      "PM2.5": 0.003572,
+      "PM10": 0.025044,
+      "SO2": 0.047465,
+      "NO2": 0.56123,
+      "CO": 0.472736,
+      "O3": 0.224803,
+      "TEMP": 0.000114,
+      "PRES": 3e-06,
+      "DEWP": NaN,
+      "WSPM": 0.0
+    },
+    "WSPM": {
+      "PM2.5": 0.115631,
+      "PM10": 0.151817,
+      "SO2": 0.724884,
+      "NO2": 0.745873,
+      "CO": 0.747937,
+      "O3": 0.8899,
+      "TEMP": 0.376006,
+      "PRES": 4e-06,
+      "DEWP": 0.113201,
+      "WSPM": NaN
+    }
+  },
+  "granger_edges_pairwise": 39,
+  "granger_edges_conditional": 18,
+  "granger_to_pm25": {
+    "PM10": {
+      "F (từng cặp)": 0.965081,
+      "p (từng cặp)": 0.467261,
+      "p (có điều kiện)": 0.000272
+    },
+    "SO2": {
+      "F (từng cặp)": 4.097156,
+      "p (từng cặp)": 3.2e-05,
+      "p (có điều kiện)": 0.025126
+    },
+    "NO2": {
+      "F (từng cặp)": 6.674351,
+      "p (từng cặp)": 0.0,
+      "p (có điều kiện)": 0.602696
+    },
+    "CO": {
+      "F (từng cặp)": 1.782576,
+      "p (từng cặp)": 0.06703,
+      "p (có điều kiện)": 0.09841
+    },
+    "O3": {
+      "F (từng cặp)": 4.1825,
+      "p (từng cặp)": 2.4e-05,
+      "p (có điều kiện)": 0.136453
+    },
+    "TEMP": {
+      "F (từng cặp)": 1.64559,
+      "p (từng cặp)": 0.097445,
+      "p (có điều kiện)": 0.100929
+    },
+    "PRES": {
+      "F (từng cặp)": 4.596753,
+      "p (từng cặp)": 5e-06,
+      "p (có điều kiện)": 1e-06
+    },
+    "DEWP": {
+      "F (từng cặp)": 3.365897,
+      "p (từng cặp)": 0.00043,
+      "p (có điều kiện)": 0.295591
+    },
+    "WSPM": {
+      "F (từng cặp)": 15.452743,
+      "p (từng cặp)": 0.0,
+      "p (có điều kiện)": 0.0
+    }
+  },
+  "granger_from_pm25": {
+    "PM10": {
+      "p (từng cặp)": 0.555611,
+      "p (có điều kiện)": 0.11267
+    },
+    "SO2": {
+      "p (từng cặp)": 0.0,
+      "p (có điều kiện)": 0.452194
+    },
+    "NO2": {
+      "p (từng cặp)": 0.000183,
+      "p (có điều kiện)": 0.138006
+    },
+    "CO": {
+      "p (từng cặp)": 0.406352,
+      "p (có điều kiện)": 0.064771
+    },
+    "O3": {
+      "p (từng cặp)": 0.108938,
+      "p (có điều kiện)": 0.524146
+    },
+    "TEMP": {
+      "p (từng cặp)": 0.0,
+      "p (có điều kiện)": 0.13554
+    },
+    "PRES": {
+      "p (từng cặp)": 0.27067,
+      "p (có điều kiện)": 0.06774
+    },
+    "DEWP": {
+      "p (từng cặp)": 0.796676,
+      "p (có điều kiện)": 0.003572
+    },
+    "WSPM": {
+      "p (từng cặp)": 0.059458,
+      "p (có điều kiện)": 0.115631
+    }
+  }
+}
