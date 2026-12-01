@@ -1,0 +1,18 @@
+format: jb-book
+root: index
+parts:
+  - caption: "Phần (a) - Chuỗi thời gian"
+    chapters:
+      - file: 01_ts_eda
+      - file: 02_ts_gaps_stationarity
+      - file: 03_ts_decomposition_features_anomaly
+      - file: 04_ts_forecasting_granger
+  - caption: "Phần (b) - Ảnh số"
+    chapters:
+      - file: 05_image_eda
+      - file: 06_image_preprocessing
+      - file: 07_image_ablation_pca_edges
+  - caption: "Báo cáo"
+    chapters:
+      - file: report
+      - file: references

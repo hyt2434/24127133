@@ -1,0 +1,9 @@
+# Môi trường
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Dữ liệu thô (tải từ Kaggle/UCI trong notebook, không push)
+data/raw/*
+!data/raw/.gitkeep
+# Kết quả build book
+book/_build/
