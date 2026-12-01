@@ -22,7 +22,7 @@ parse:
     - deflist
 
 repository:
-  url: https://github.com/<USERNAME>/<REPO>
+  url: https://github.com/hyt2434/Preprocessing
   path_to_book: book
   branch: main
 

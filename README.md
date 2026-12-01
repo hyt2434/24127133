@@ -5,7 +5,7 @@
 | **Sinh viên** | `<HỌ TÊN>` |
 | **MSSV** | `<MSSV>` |
 | **Môn học** | Khai thác dữ liệu và ứng dụng — Đồ án cá nhân: Tiền xử lý dữ liệu |
-| **Jupyter Book (GitHub Pages)** | `<https://USERNAME.github.io/REPO/>` |
+| **Jupyter Book (GitHub Pages)** | <https://hyt2434.github.io/Preprocessing/> |
 
 Đồ án xây dựng và đánh giá định lượng các quy trình tiền xử lý cho hai loại dữ liệu:
 
