@@ -1,0 +1,293 @@
+{
+  "n_subset": 6000,
+  "per_class": {
+    "buildings": 1000,
+    "forest": 1000,
+    "glacier": 1000,
+    "mountain": 1000,
+    "sea": 1000,
+    "street": 1000
+  },
+  "ssim_psnr_sanity": {
+    "SSIM(x,x)": 1.0,
+    "SSIM(x, x+N(0,20))": 0.7107719119397559,
+    "SSIM(x, x+30) (chỉ đổi độ sáng)": 0.9581404230199725,
+    "PSNR tự cài (x, nhiễu)": 22.485526231805938,
+    "PSNR cv2.PSNR (x, nhiễu)": 22.485526231805938
+  },
+  "resize_quality": {
+    "AREA|32": {
+      "SSIM": 0.4596,
+      "PSNR": 20.2883
+    },
+    "AREA|48": {
+      "SSIM": 0.5598,
+      "PSNR": 21.3241
+    },
+    "AREA|64": {
+      "SSIM": 0.6466,
+      "PSNR": 22.2872
+    },
+    "AREA|96": {
+      "SSIM": 0.783,
+      "PSNR": 24.3128
+    },
+    "AREA|128": {
+      "SSIM": 0.8791,
+      "PSNR": 26.722
+    },
+    "LINEAR|32": {
+      "SSIM": 0.4535,
+      "PSNR": 19.0893
+    },
+    "LINEAR|48": {
+      "SSIM": 0.558,
+      "PSNR": 20.4256
+    },
+    "LINEAR|64": {
+      "SSIM": 0.6498,
+      "PSNR": 21.7093
+    },
+    "LINEAR|96": {
+      "SSIM": 0.7946,
+      "PSNR": 24.2703
+    },
+    "LINEAR|128": {
+      "SSIM": 0.8867,
+      "PSNR": 26.9057
+    },
+    "NEAREST|32": {
+      "SSIM": 0.3391,
+      "PSNR": 16.661
+    },
+    "NEAREST|48": {
+      "SSIM": 0.3978,
+      "PSNR": 17.5762
+    },
+    "NEAREST|64": {
+      "SSIM": 0.4448,
+      "PSNR": 18.2179
+    },
+    "NEAREST|96": {
+      "SSIM": 0.5573,
+      "PSNR": 19.4751
+    },
+    "NEAREST|128": {
+      "SSIM": 0.6374,
+      "PSNR": 20.4247
+    }
+  },
+  "ssim_area_by_size": {
+    "32": 0.4596,
+    "48": 0.5598,
+    "64": 0.6466,
+    "96": 0.783,
+    "128": 0.8791
+  },
+  "ssim_by_class_64": {
+    "forest": 0.4901,
+    "street": 0.6331,
+    "buildings": 0.6509,
+    "glacier": 0.6836,
+    "sea": 0.7105,
+    "mountain": 0.7112
+  },
+  "color_spaces": [
+    {
+      "space": "RGB",
+      "số chiều": 12288,
+      "EVR_10": 0.6473000049591064,
+      "EVR_50": 0.7952100038528442,
+      "silhouette (PCA-50)": -0.00915,
+      "Fisher tr(SB)/tr(SW)": 0.19719
+    },
+    {
+      "space": "Gray",
+      "số chiều": 4096,
+      "EVR_10": 0.6586800217628479,
+      "EVR_50": 0.7987800240516663,
+      "silhouette (PCA-50)": -0.0324,
+      "Fisher tr(SB)/tr(SW)": 0.13901
+    },
+    {
+      "space": "HSV",
+      "số chiều": 12288,
+      "EVR_10": 0.5933099985122681,
+      "EVR_50": 0.7312800288200378,
+      "silhouette (PCA-50)": 0.00513,
+      "Fisher tr(SB)/tr(SW)": 0.19243
+    },
+    {
+      "space": "LAB",
+      "số chiều": 12288,
+      "EVR_10": 0.6298199892044067,
+      "EVR_50": 0.7824000120162964,
+      "silhouette (PCA-50)": -0.01553,
+      "Fisher tr(SB)/tr(SW)": 0.15695
+    }
+  ],
+  "hsv_hue_near_wrap_share": 0.10166544596354167,
+  "norm_params": {
+    "global_mu": 113.734375,
+    "global_sd": 66.8255615234375,
+    "channel_mu": [
+      106.49099731445312,
+      113.74700164794922,
+      112.19499969482422
+    ],
+    "channel_sd": [
+      62.551998138427734,
+      62.016998291015625,
+      70.24199676513672
+    ]
+  },
+  "normalization_ks": [
+    {
+      "phương pháp": "Min–Max [0,1]",
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.446017,
+      "std": 0.262061,
+      "KS tầng 1: D": 0.9941999912261963,
+      "KS tầng 1: p": 0.0,
+      "KS tầng 2 (hình dạng): D": 0.01360000018030405,
+      "KS tầng 2: p": 0.7442740201950073
+    },
+    {
+      "phương pháp": "Min–Max [-1,1]",
+      "min": -1.0,
+      "max": 1.0,
+      "mean": -0.107966,
+      "std": 0.524122,
+      "KS tầng 1: D": 0.9941999912261963,
+      "KS tầng 1: p": 0.0,
+      "KS tầng 2 (hình dạng): D": 0.01360000018030405,
+      "KS tầng 2: p": 0.7442740201950073
+    },
+    {
+      "phương pháp": "Z-score toàn cục",
+      "min": -1.701959,
+      "max": 2.113946,
+      "mean": -0.0,
+      "std": 1.0,
+      "KS tầng 1: D": 0.9908000230789185,
+      "KS tầng 1: p": 0.0,
+      "KS tầng 2 (hình dạng): D": 0.01360000018030405,
+      "KS tầng 2: p": 0.7442740201950073
+    },
+    {
+      "phương pháp": "Z-score theo kênh",
+      "min": -1.83413,
+      "max": 2.374167,
+      "mean": 0.045078,
+      "std": 1.026284,
+      "KS tầng 1: D": 0.9908000230789185,
+      "KS tầng 1: p": 0.0,
+      "KS tầng 2 (hình dạng): D": 0.014000000432133675,
+      "KS tầng 2: p": 0.7112889885902405
+    },
+    {
+      "phương pháp": "Z-score theo từng ảnh (đối chứng)",
+      "min": -9.682359,
+      "max": 9.695017,
+      "mean": 0.0,
+      "std": 1.0,
+      "KS tầng 1: D": 0.9886000156402588,
+      "KS tầng 1: p": 0.0,
+      "KS tầng 2 (hình dạng): D": 0.0272000003606081,
+      "KS tầng 2: p": 0.04948199912905693
+    }
+  ],
+  "normalization_class_separation": [
+    {
+      "phương pháp": "Min–Max [0,1]",
+      "KS(forest vs glacier) D": 0.765999972820282,
+      "p": 0.0
+    },
+    {
+      "phương pháp": "Min–Max [-1,1]",
+      "KS(forest vs glacier) D": 0.765999972820282,
+      "p": 0.0
+    },
+    {
+      "phương pháp": "Z-score toàn cục",
+      "KS(forest vs glacier) D": 0.765999972820282,
+      "p": 0.0
+    },
+    {
+      "phương pháp": "Z-score theo kênh",
+      "KS(forest vs glacier) D": 0.7559999823570251,
+      "p": 0.0
+    },
+    {
+      "phương pháp": "Z-score theo từng ảnh (đối chứng)",
+      "KS(forest vs glacier) D": 0.13600000739097595,
+      "p": 0.0
+    }
+  ],
+  "augmentation_silhouette": {
+    "silhouette lớp — gốc (t-SNE)": -0.0385,
+    "silhouette lớp — tăng cường (t-SNE)": -0.0469,
+    "silhouette lớp — gốc (PCA-50)": -0.0107,
+    "silhouette lớp — tăng cường (PCA-50)": -0.0186,
+    "silhouette nguồn gốc/tăng cường (t-SNE)": -0.0004
+  },
+  "augmentation_shift": [
+    {
+      "phép biến đổi": "hflip",
+      "TB khoảng cách tới ảnh gốc": 16.36928939819336,
+      "tỉ lệ so với k/c láng giềng gần nhất": 1.06431,
+      "% ảnh gốc vẫn là láng giềng gần nhất": 43.58333,
+      "KS độ sáng TB: D": 0.0,
+      "KS độ sáng TB: p": 1.0
+    },
+    {
+      "phép biến đổi": "rotate",
+      "TB khoảng cách tới ảnh gốc": 6.131879806518555,
+      "tỉ lệ so với k/c láng giềng gần nhất": 0.40886,
+      "% ảnh gốc vẫn là láng giềng gần nhất": 99.25,
+      "KS độ sáng TB: D": 0.00833,
+      "KS độ sáng TB: p": 1.0
+    },
+    {
+      "phép biến đổi": "crop",
+      "TB khoảng cách tới ảnh gốc": 7.258450031280518,
+      "tỉ lệ so với k/c láng giềng gần nhất": 0.44972,
+      "% ảnh gốc vẫn là láng giềng gần nhất": 92.16667,
+      "KS độ sáng TB: D": 0.01667,
+      "KS độ sáng TB: p": 0.99628
+    },
+    {
+      "phép biến đổi": "brightness_contrast",
+      "TB khoảng cách tới ảnh gốc": 6.56348991394043,
+      "tỉ lệ so với k/c láng giềng gần nhất": 0.39403,
+      "% ảnh gốc vẫn là láng giềng gần nhất": 92.08333,
+      "KS độ sáng TB: D": 0.06333,
+      "KS độ sáng TB: p": 0.01622
+    },
+    {
+      "phép biến đổi": "gaussian_noise",
+      "TB khoảng cách tới ảnh gốc": 0.2718900144100189,
+      "tỉ lệ so với k/c láng giềng gần nhất": 0.01776,
+      "% ảnh gốc vẫn là láng giềng gần nhất": 100.0,
+      "KS độ sáng TB: D": 0.0125,
+      "KS độ sáng TB: p": 0.99998
+    },
+    {
+      "phép biến đổi": "hue_shift",
+      "TB khoảng cách tới ảnh gốc": 0.431769996881485,
+      "tỉ lệ so với k/c láng giềng gần nhất": 0.02079,
+      "% ảnh gốc vẫn là láng giềng gần nhất": 100.0,
+      "KS độ sáng TB: D": 0.01083,
+      "KS độ sáng TB: p": 1.0
+    },
+    {
+      "phép biến đổi": "pipeline",
+      "TB khoảng cách tới ảnh gốc": 13.257369995117188,
+      "tỉ lệ so với k/c láng giềng gần nhất": 0.88114,
+      "% ảnh gốc vẫn là láng giềng gần nhất": 57.0,
+      "KS độ sáng TB: D": 0.02667,
+      "KS độ sáng TB: p": 0.78727
+    }
+  ]
+}

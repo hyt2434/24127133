@@ -1,0 +1,203 @@
+{
+  "n_images": 17034,
+  "n_by_split": {
+    "train": 14034,
+    "test": 3000
+  },
+  "read_time_s": 25.7,
+  "n_not_150x150": 55,
+  "pixel_stats_train": {
+    "R": {
+      "mean": 109.69638,
+      "std": 68.69976,
+      "skew": 0.30552,
+      "share_0": 0.01491,
+      "share_255": 0.00885
+    },
+    "G": {
+      "mean": 116.65646,
+      "std": 68.32364,
+      "skew": 0.1781,
+      "share_0": 0.00976,
+      "share_255": 0.0084
+    },
+    "B": {
+      "mean": 115.72647,
+      "std": 76.07653,
+      "skew": 0.17299,
+      "share_0": 0.03174,
+      "share_255": 0.01098
+    }
+  },
+  "js_class_vs_all": {
+    "buildings": 0.0458,
+    "forest": 0.1879,
+    "glacier": 0.1337,
+    "mountain": 0.0491,
+    "sea": 0.0918,
+    "street": 0.0722
+  },
+  "class_imbalance": {
+    "train": {
+      "IR_max_over_min": 1.1465084436330444,
+      "largest": "mountain",
+      "smallest": "buildings",
+      "chi2": 28.540401881145787,
+      "chi2_p": 2.8532873933027163e-05,
+      "norm_entropy": 0.9994341896949412,
+      "over_3x": false
+    },
+    "test": {
+      "IR_max_over_min": 1.265446224256293,
+      "largest": "glacier",
+      "smallest": "buildings",
+      "chi2": 16.36,
+      "chi2_p": 0.005887998298179639,
+      "norm_entropy": 0.9984624106308264,
+      "over_3x": false
+    }
+  },
+  "dup_threshold": 6,
+  "dup_pairs": 147,
+  "dup_exact_pairs": 46,
+  "dup_images_involved": 215,
+  "dup_redundant_images": 116,
+  "dup_rate_pct": 0.681,
+  "dup_by_type": {
+    "test–test|cùng nhãn": 5,
+    "train–test|KHÁC nhãn": 4,
+    "train–test|cùng nhãn": 45,
+    "train–train|KHÁC nhãn": 11,
+    "train–train|cùng nhãn": 82
+  },
+  "label_conflict_pairs": {
+    "glacier–mountain": 7,
+    "buildings–street": 5,
+    "buildings–mountain": 1,
+    "glacier–street": 1,
+    "mountain–sea": 1
+  },
+  "removed_by_split_label": {
+    "test": {
+      "buildings": 2,
+      "forest": 1,
+      "glacier": 3,
+      "mountain": 0,
+      "sea": 0,
+      "street": 2
+    },
+    "train": {
+      "buildings": 8,
+      "forest": 42,
+      "glacier": 36,
+      "mountain": 19,
+      "sea": 9,
+      "street": 9
+    }
+  },
+  "n_conflict_groups": 15,
+  "n_leak_groups": 29,
+  "n_after_dedup": {
+    "test": 2992,
+    "train": 13911
+  },
+  "brightness_contrast_tests": {
+    "brightness": {
+      "H": 3612.004614010771,
+      "p": 0.0,
+      "epsilon2": 0.25966963436454144,
+      "pairs_not_significant": []
+    },
+    "contrast": {
+      "H": 1935.2653435314132,
+      "p": 0.0,
+      "epsilon2": 0.13912763073554374,
+      "pairs_not_significant": [
+        "buildings–street",
+        "forest–sea"
+      ]
+    }
+  },
+  "brightness_contrast_by_class": {
+    "buildings": {
+      "brightness_mean": 116.5,
+      "brightness_std": 26.9,
+      "brightness_median": 118.28,
+      "contrast_mean": 64.74,
+      "contrast_std": 12.93,
+      "contrast_median": 64.68
+    },
+    "forest": {
+      "brightness_mean": 85.46,
+      "brightness_std": 23.41,
+      "brightness_median": 85.91,
+      "contrast_mean": 53.02,
+      "contrast_std": 11.21,
+      "contrast_median": 52.91
+    },
+    "glacier": {
+      "brightness_mean": 132.5,
+      "brightness_std": 24.46,
+      "brightness_median": 133.39,
+      "contrast_mean": 55.84,
+      "contrast_std": 12.8,
+      "contrast_median": 56.2
+    },
+    "mountain": {
+      "brightness_mean": 120.69,
+      "brightness_std": 23.23,
+      "brightness_median": 120.88,
+      "contrast_mean": 62.86,
+      "contrast_std": 14.66,
+      "contrast_median": 62.37
+    },
+    "sea": {
+      "brightness_mean": 124.08,
+      "brightness_std": 27.16,
+      "brightness_median": 125.13,
+      "contrast_mean": 53.58,
+      "contrast_std": 14.22,
+      "contrast_median": 53.4
+    },
+    "street": {
+      "brightness_mean": 106.42,
+      "brightness_std": 27.72,
+      "brightness_median": 108.66,
+      "contrast_mean": 64.96,
+      "contrast_std": 11.45,
+      "contrast_median": 65.24
+    }
+  },
+  "mean_rgb_by_class": {
+    "buildings": {
+      "mean_R": 114.8,
+      "mean_G": 117.01,
+      "mean_B": 118.28
+    },
+    "forest": {
+      "mean_R": 83.92,
+      "mean_G": 90.78,
+      "mean_B": 62.07
+    },
+    "glacier": {
+      "mean_R": 120.48,
+      "mean_G": 135.54,
+      "mean_B": 148.37
+    },
+    "mountain": {
+      "mean_R": 112.24,
+      "mean_G": 123.19,
+      "mean_B": 129.94
+    },
+    "sea": {
+      "mean_R": 116.93,
+      "mean_G": 126.38,
+      "mean_B": 131.03
+    },
+    "street": {
+      "mean_R": 109.27,
+      "mean_G": 105.78,
+      "mean_B": 102.2
+    }
+  }
+}
