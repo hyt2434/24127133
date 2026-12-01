@@ -70,7 +70,10 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 Hai lưu ý:
 
-* Chương 1–4 nên chạy theo thứ tự. Chương 3 và 4 đọc `data/processed/ts_filled.csv.gz` do chương 2 tạo ra; nếu thiếu file này, chương 3/4 sẽ tự tạo lại bằng cách tải dữ liệu.
+* Chương 1–4 nên chạy theo thứ tự. Chương 3 và 4 đọc các file trung gian trong `data/processed/` do chương trước tạo ra. Khi chạy độc lập mà thiếu các file này:
+  - chương 3 tự tải dữ liệu gốc và lấp khoảng trống bằng nội suy tuyến tính;
+  - chương 4 tự tải các file trung gian từ repository này.
+* Chương 5–7 cũng vậy: chương 6–7 dùng `img_meta.csv.gz` (danh sách ảnh đã khử trùng lặp) do chương 5 tạo ra. Nếu thiếu file này, các chương đó dùng toàn bộ ảnh, không khử trùng lặp.
 * Mọi kết quả số (p-value, RMSE, SSIM, F1, …) đều được in ra, lưu trong biến `results` của notebook, và ghi vào `data/processed/<notebook>_results.json`.
 
 ## Build Jupyter Book
