@@ -1,0 +1,34 @@
+version: 1
+project:
+  title: "Tiền xử lý dữ liệu: Chuỗi thời gian & Ảnh số"
+  description: Tiền xử lý dữ liệu chuỗi thời gian (Beijing Air Quality) và ảnh số (Intel Image Classification) — Khai thác dữ liệu, HCMUS.
+  authors:
+    - name: Hoàng Yến Trang
+  github: https://github.com/hyt2434/Preprocessing
+  numbering:
+    equation:
+      enabled: false
+  exclude:
+    - _build/**
+  toc:
+    - file: index.md
+    - title: Phần (a) — Chuỗi thời gian
+      children:
+        - file: 01_ts_eda.ipynb
+        - file: 02_ts_gaps_stationarity.ipynb
+        - file: 03_ts_decomposition_features_anomaly.ipynb
+        - file: 04_ts_forecasting_granger.ipynb
+    - title: Phần (b) — Ảnh số
+      children:
+        - file: 05_image_eda.ipynb
+        - file: 06_image_preprocessing.ipynb
+        - file: 07_image_ablation_pca_edges.ipynb
+    - title: Báo cáo
+      children:
+        - file: report.md
+        - file: references.md
+site:
+  template: book-theme
+  options:
+    logo_text: "Hoàng Yến Trang · 24127133"
+    folders: true

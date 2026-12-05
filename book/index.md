@@ -1,53 +1,50 @@
 # Tiền xử lý dữ liệu: Chuỗi thời gian & Ảnh số
 
-**Đồ án cá nhân — Khai thác dữ liệu và ứng dụng**
+| | |
+|---|---|
+| **Sinh viên** | Hoàng Yến Trang |
+| **MSSV** | 24127133 |
+| **Học phần** | Khai thác dữ liệu và ứng dụng (HCMUS), đồ án cá nhân |
+| **Đề bài** | [Data Preprocessing Project](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/) |
 
-Sinh viên: **Hoàng Yến Trang** · MSSV: **24127133**
+## Câu hỏi của đồ án
 
----
+Tiền xử lý thường được xem là bước "dọn dẹp" trước khi làm việc chính. Đồ án này coi mỗi bước tiền xử lý là một **giả thuyết cần kiểm chứng**: lấp khoảng trống bằng nội suy tuyến tính có thật sự tốt hơn spline không, đổi ảnh sang không gian LAB có giúp bộ phân loại không, hay một đặc trưng phân rã có làm dự báo tốt lên thật hay chỉ nhờ nhìn trộm tương lai. Câu hỏi xuyên suốt là: *bước tiền xử lý này thực sự đóng góp bao nhiêu, và vì sao?*
 
-Book này trình bày một quy trình tiền xử lý dữ liệu **có kiểm chứng định lượng** cho hai loại dữ liệu:
+Để trả lời, mỗi kỹ thuật đều có ba phần: **lý thuyết** giải thích vì sao nó có thể giúp, **con số** đo được trên dữ liệu thật, và **kiểm định thống kê** cho biết khác biệt đó có đáng tin không. Kết quả cuối cùng cho thấy tiền xử lý đóng góp rõ rệt ở cả hai phần. Dự báo PM2.5 của mô hình cuối tốt hơn cách đoán "giờ sau bằng giờ trước" từ 6.8% (1 giờ) đến 19.2% (24 giờ). Phân loại ảnh tăng 12.4 điểm phần trăm độ chính xác so với cấu hình ban đầu.
 
-* **chuỗi thời gian:** chất lượng không khí Bắc Kinh theo giờ;
-* **ảnh số:** Intel Image Classification, gồm 6 lớp cảnh tự nhiên.
+## Hai bộ dữ liệu
 
-Mục tiêu không dừng ở việc "làm sạch" dữ liệu. Mỗi kỹ thuật đều được **giải thích bằng lý thuyết**, **đo lường bằng thống kê** và **so sánh có kiểm soát** với các phương án khác, để trả lời câu hỏi: *bước tiền xử lý này thực sự đóng góp bao nhiêu, và vì sao?*
+**Phần (a), chuỗi thời gian.** Bộ [Beijing Multi-Site Air-Quality](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) (UCI #501) ghi nồng độ chất ô nhiễm và thời tiết theo giờ tại 12 trạm ở Bắc Kinh, từ 03/2013 đến 02/2017. Đồ án chọn trạm Aotizhongxin (35 064 giờ) và biến PM2.5. Chuỗi có đủ những khó khăn điển hình: giá trị thiếu, cả rải rác lẫn thành khối dài nhiều ngày, mùa vụ chồng nhau theo ngày và theo năm, phương sai tăng theo mức ô nhiễm, và nhiều đợt tăng đột biến.
 
-## Dữ liệu
+**Phần (b), ảnh số.** Bộ [Intel Image Classification](https://www.kaggle.com/datasets/puneet6060/intel-image-classification) (Kaggle) gồm 17 034 ảnh phong cảnh 150×150 thuộc 6 lớp: buildings, forest, glacier, mountain, sea, street (14 034 ảnh train, 3 000 ảnh test). Bộ này có ảnh sai kích thước, ảnh trùng lặp giữa train và test, và vài cặp lớp rất dễ nhầm (glacier với mountain, buildings với street).
 
-| | Phần (a) — Chuỗi thời gian | Phần (b) — Ảnh số |
-|---|---|---|
-| Bộ dữ liệu | [Beijing Multi-Site Air-Quality](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) (UCI #501) | [Intel Image Classification](https://www.kaggle.com/datasets/puneet6060/intel-image-classification) (Kaggle) |
-| Quy mô | 12 trạm × 35 064 giờ (03/2013 – 02/2017); dùng trạm Aotizhongxin, mục tiêu PM2.5 | 17 034 ảnh RGB 150×150, gồm 14 034 ảnh train và 3 000 ảnh test |
-| Biến / lớp | 6 chất ô nhiễm và 6 biến khí tượng | buildings, forest, glacier, mountain, sea, street |
+## Đánh giá một bước tiền xử lý như thế nào
 
-## Cấu trúc book
+* **Có đáp án để chấm.** Phương pháp lấp được thử trên khoảng trống tạo nhân tạo, nơi biết giá trị thật. Kỹ thuật xử lý ảnh được thử bằng ablation, mỗi lần chỉ đổi đúng một bước.
+* **Không chỉ so hai con số.** Dự báo được so bằng kiểm định Diebold–Mariano, phân loại bằng McNemar, phân phối bằng KS, Kruskal–Wallis hoặc ANOVA. Kích thước hiệu ứng ($\eta^2$, $\varepsilon^2$, Cramér's V) được báo cáo kèm theo, vì với hàng chục nghìn điểm dữ liệu thì p-value gần như luôn nhỏ.
+* **Không để tương lai lọt vào quá khứ.** Chuỗi thời gian được chia train/test theo thứ tự thời gian và mọi đặc trưng chỉ dùng thông tin quá khứ. Box–Cox, chuẩn hoá và PCA chỉ học trên train. Ảnh trùng giữa train và test được tìm bằng pHash và loại bỏ.
+* **Tự cài thì phải đối chiếu.** Phillips–Perron, SSIM, PSNR và pHash được tự viết, rồi so với thư viện hoặc với trường hợp biết trước kết quả.
+* **Kết quả âm tính cũng là kết quả.** Augmentation không giúp được hồi quy logistic hay k-NN, và cách lấp khoảng trống không làm đổi kết quả dự báo. Book giải thích vì sao thay vì bỏ qua.
 
-**Phần (a) — Chuỗi thời gian**
-1. {doc}`01_ts_eda`: xu hướng, mùa vụ, nhiễu; ACF/PACF; thống kê trượt.
-2. {doc}`02_ts_gaps_stationarity`: lấp khoảng trống (4 phương pháp của đề, trong đó đa thức gồm bậc 2 và 3, kèm một phương pháp mở rộng dùng trạm lân cận); kiểm định ADF, KPSS, Phillips–Perron; log, Box–Cox, sai phân.
-3. {doc}`03_ts_decomposition_features_anomaly`: phân rã cộng, nhân và STL; đặc trưng chu kỳ, ngày lễ, cửa sổ trượt; phát hiện bất thường bằng 4 phương pháp.
-4. {doc}`04_ts_forecasting_granger`: ma trận đặc trưng nhân quả; Random Forest dự báo $t+1$ kèm ablation; Granger causality.
+## Đọc book theo thứ tự nào
 
-**Phần (b) — Ảnh số**
+Các chương nên đọc theo thứ tự, vì chương sau dùng kết luận của chương trước.
 
-5. {doc}`05_image_eda`: phân phối pixel, mất cân bằng lớp, ảnh trùng lặp (pHash), độ sáng và tương phản.
-6. {doc}`06_image_preprocessing`: resize kèm SSIM/PSNR, không gian màu kèm PCA, chuẩn hoá kèm kiểm định KS, augmentation kèm t-SNE.
-7. {doc}`07_image_ablation_pca_edges`: ablation study, PCA và t-SNE, phát hiện biên kèm ANOVA, pipeline cuối cùng.
+| Chương | Nội dung chính |
+|---|---|
+| [](01_ts_eda.ipynb) | Xu hướng, mùa vụ, nhiễu, ACF/PACF, thống kê trượt |
+| [](02_ts_gaps_stationarity.ipynb) | Cơ chế thiếu, 4 phương pháp lấp của đề và một phương pháp dùng trạm lân cận, ADF/KPSS/Phillips–Perron, log, Box–Cox, sai phân |
+| [](03_ts_decomposition_features_anomaly.ipynb) | Phân rã cộng, nhân, STL, đặc trưng chu kỳ và ngày lễ, 4 cách phát hiện bất thường |
+| [](04_ts_forecasting_granger.ipynb) | Đặc trưng nhân quả, Random Forest nhiều tầm dự báo, ablation, Granger |
+| [](05_image_eda.ipynb) | Phân phối pixel, cân bằng lớp, ảnh trùng lặp, độ sáng và tương phản |
+| [](06_image_preprocessing.ipynb) | Resize (SSIM/PSNR), không gian màu, chuẩn hoá (KS), augmentation (t-SNE) |
+| [](07_image_ablation_pca_edges.ipynb) | Ablation, PCA, phát hiện biên (ANOVA), pipeline cuối |
+| [](report.md) | Đặt kết quả hai phần cạnh nhau, bài học chung, hạn chế |
+| [](references.md) | Bài báo và tài liệu đã dùng |
 
-**Báo cáo**
-* {doc}`report`: so sánh tổng hợp, thảo luận và kết luận.
-* {doc}`references`: tài liệu tham khảo.
+Trong mỗi notebook, ô đầu tiên liệt kê các yêu cầu của đề mà chương đó giải quyết. Sau mỗi kết quả là một mục **Nhận xét** phân tích con số vừa in ra. Mọi con số đều do code tính, được lưu trong `data/processed/<chương>_results.json` để kiểm tra lại.
 
-## Cách đọc
+## Chạy lại
 
-Mỗi kỹ thuật được trình bày theo ba bước:
-1. **ô markdown lý thuyết**, có công thức;
-2. **ô code** cài đặt, có chú thích;
-3. **ô markdown "Nhận xét"** phân tích kết quả.
-
-Mọi con số đều được in ra trong notebook, lưu trong biến `results`, và ghi vào `data/processed/<chương>_results.json` để có thể kiểm tra lại. Cuối mỗi chương có bảng **Tóm tắt**. Chương {doc}`report` tổng hợp và đối chiếu các kết luận của cả hai phần.
-
-## Tái lập kết quả
-
-Xem `README.md` của repository để biết cách cài đặt môi trường (`requirements.txt` ghi phiên bản cố định), cách chạy lại notebook và cách build book. Dữ liệu được tải tự động trong notebook. Mọi phép ngẫu nhiên dùng `SEED = 42`.
+`README.md` của repository hướng dẫn cài môi trường (`requirements.txt` ghi phiên bản cố định), chạy lại notebook và build book. Dữ liệu được tải tự động khi chạy, mọi phép ngẫu nhiên dùng `SEED = 42`.

@@ -14,6 +14,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Trang được phục vụ tại https://<user>.github.io/<repo>/, nên mọi đường dẫn phải có tiền tố /<repo>
+env:
+  BASE_URL: /${{ github.event.repository.name }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,9 +26,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Chỉ cần jupyter-book để build (notebook đã có sẵn output)
-      - run: pip install "jupyter-book==1.0.4.post1"
-      - run: jupyter-book build book/
+      # Jupyter Book 2 dùng engine MyST (chạy trên Node.js)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Chỉ cần jupyter-book để build (notebook đã có sẵn output, không chạy lại)
+      - run: pip install "jupyter-book==2.1.7"
+      - name: Build HTML
+        working-directory: book
+        run: jupyter-book build --html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: book/_build/html

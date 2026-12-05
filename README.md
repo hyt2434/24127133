@@ -33,7 +33,7 @@ Một số kết quả trung gian nhỏ (CSV nén, JSON chứa toàn bộ chỉ 
 ├── requirements.txt              # phiên bản cố định của mọi thư viện
 ├── .github/workflows/deploy.yml  # build Jupyter Book và deploy lên GitHub Pages
 ├── book/                         # nguồn duy nhất của Jupyter Book
-│   ├── _config.yml, _toc.yml
+│   ├── myst.yml                  # cấu hình Jupyter Book 2: tiêu đề, mục lục, giao diện
 │   ├── index.md                  # trang giới thiệu
 │   ├── 01_ts_eda.ipynb                         # (a) EDA: xu hướng, mùa vụ, ACF/PACF, thống kê trượt
 │   ├── 02_ts_gaps_stationarity.ipynb           # (a) lấp khoảng trống, ADF/KPSS/PP, biến đổi
@@ -78,12 +78,15 @@ Hai lưu ý:
 
 ## Build Jupyter Book
 
+Book dùng Jupyter Book 2 (engine MyST), cần cài thêm Node.js 18 trở lên.
+
 ```bash
-jupyter-book build book/
-# mở book/_build/html/index.html
+cd book
+jupyter-book start          # xem trước tại http://localhost:3000, tự cập nhật khi sửa file
+jupyter-book build --html   # xuất trang tĩnh ra book/_build/html
 ```
 
-Notebook được commit **kèm output** đã thực thi, và `_config.yml` đặt `execute_notebooks: "off"`. Vì vậy bước build (kể cả trên GitHub Actions) chỉ render, không chạy lại các tính toán nặng.
+Notebook được commit **kèm output** đã thực thi. Jupyter Book 2 mặc định không chạy lại notebook khi build, nên bước build (kể cả trên GitHub Actions) chỉ render, không chạy lại các tính toán nặng.
 
 Mỗi lần push lên nhánh `main`, workflow `.github/workflows/deploy.yml` tự build và deploy lên GitHub Pages. Cần bật sẵn: *Settings → Pages → Source: GitHub Actions*.
 

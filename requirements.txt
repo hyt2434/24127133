@@ -16,4 +16,4 @@ torch==2.15.0
 ipykernel==7.4.0
 nbconvert==7.17.2
 nbformat==5.11.1
-jupyter-book==1.0.4.post1
+jupyter-book==2.1.7

@@ -96,7 +96,7 @@ Nếu chỉ nhìn RVR, phân rã cổ điển có vẻ tốt nhất. Thực ra R
 | STL residual (3σ MAD) | **12.5%** (đuôi dày, kurtosis ≈ 7) | 10 | Thay đổi đột ngột tương đối |
 | 1D Autoencoder | 1.25% | 17 | Thay đổi đột ngột; pha giảm của các đỉnh |
 
-Bốn phương pháp có Jaccard rất thấp (≤ 0.09) nhưng tương quan hạng dương (tới 0.50). Chúng **không mâu thuẫn mà bổ sung cho nhau**, vì mỗi phương pháp định nghĩa "bất thường" theo một cách khác. Yếu tố quyết định là **phép biến đổi**: trên thang Box–Cox (gần log), giảm từ 200 xuống 10 là thay đổi 20 lần, nổi bật hơn tăng từ 200 lên 400. Khi ≥ 3 phương pháp đồng thuận, ta tìm được cả **lỗi cảm biến** (24/06/2014: PM2.5 tăng từ 3 lên 463 trong 1 giờ vào mùa hè) lẫn **sự kiện thật** (01/12/2015, một trong những đợt khói bụi nặng nhất lịch sử Bắc Kinh). Hai loại này phải được xử lý khác nhau: lỗi thì sửa, sự kiện thì giữ lại.
+Bốn phương pháp có Jaccard rất thấp (≤ 0.09) nhưng tương quan hạng dương (tới 0.50). Chúng **không mâu thuẫn mà bổ sung cho nhau**, vì mỗi phương pháp hiểu "bất thường" theo một nghĩa riêng. Yếu tố quyết định là **phép biến đổi**: trên thang Box–Cox (gần log), giảm từ 200 xuống 10 là thay đổi 20 lần, nổi bật hơn tăng từ 200 lên 400. Khi ≥ 3 phương pháp đồng thuận, ta tìm được cả **lỗi cảm biến** (24/06/2014: PM2.5 tăng từ 3 lên 463 trong 1 giờ vào mùa hè) lẫn **sự kiện thật** (01/12/2015, một trong những đợt khói bụi nặng nhất lịch sử Bắc Kinh). Hai loại này phải được xử lý khác nhau: lỗi thì sửa, sự kiện thì giữ lại.
 
 ### 2.5. Dự báo: bằng chứng định lượng cho tiền xử lý
 
@@ -203,7 +203,7 @@ Mỗi bước tiền xử lý cần được đánh giá **bằng chỉ số c�
 
 * **rò rỉ thời gian:** STL hai phía làm RMSE giảm 4.2% một cách giả tạo;
 * **rò rỉ dữ liệu:** ảnh trùng giữa train và test thổi phồng k-NN thêm 9.7 điểm trên nhóm ảnh bị trùng;
-* **rò rỉ tham số:** λ của Box–Cox, $\mu/\sigma$ chuẩn hoá và PCA, nếu được ước lượng trên toàn bộ dữ liệu.
+* **rò rỉ tham số:** λ của Box–Cox, $\mu/\sigma$ chuẩn hoá và PCA, nếu được tính trên cả tập test.
 
 Cả ba đều làm kết quả *đẹp hơn*, vì vậy càng khó phát hiện nếu không chủ động kiểm soát.
 
