@@ -4,7 +4,7 @@ project:
   description: Tiền xử lý dữ liệu chuỗi thời gian (Beijing Air Quality) và ảnh số (Intel Image Classification) — Khai thác dữ liệu, HCMUS.
   authors:
     - name: Hoàng Yến Trang
-  github: https://github.com/hyt2434/Preprocessing
+  github: https://github.com/hyt2434/24127133
   numbering:
     equation:
       enabled: false

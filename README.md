@@ -5,7 +5,7 @@
 | **Sinh viên** | Hoàng Yến Trang |
 | **MSSV** | 24127133 |
 | **Môn học** | Khai thác dữ liệu và ứng dụng — Đồ án cá nhân: Tiền xử lý dữ liệu |
-| **Jupyter Book (GitHub Pages)** | <https://hyt2434.github.io/Preprocessing/> |
+| **Jupyter Book (GitHub Pages)** | <https://hyt2434.github.io/24127133/> |
 
 Đồ án xây dựng và đánh giá định lượng các quy trình tiền xử lý cho hai loại dữ liệu:
 

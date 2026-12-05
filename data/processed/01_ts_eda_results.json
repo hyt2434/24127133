@@ -70,6 +70,13 @@
     "p": 2.0006890446765252e-14,
     "epsilon2": 0.002237207092814756
   },
+  "noise_rough": {
+    "skewness": 1.5678008895198985,
+    "std_winter": 92.43912349510833,
+    "std_summer": 43.270527278121804,
+    "std_ratio_winter_summer": 2.136306842321445,
+    "var_share_of_daily": 0.9423538310148178
+  },
   "spearman_with_pm25": {
     "PM10": 0.895,
     "SO2": 0.475,
