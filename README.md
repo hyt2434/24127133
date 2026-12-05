@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Sinh viên** | `<HỌ TÊN>` |
-| **MSSV** | `<MSSV>` |
+| **Sinh viên** | Hoàng Yến Trang |
+| **MSSV** | 24127133 |
 | **Môn học** | Khai thác dữ liệu và ứng dụng — Đồ án cá nhân: Tiền xử lý dữ liệu |
 | **Jupyter Book (GitHub Pages)** | <https://hyt2434.github.io/Preprocessing/> |
 

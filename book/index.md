@@ -2,7 +2,7 @@
 
 **Đồ án cá nhân — Khai thác dữ liệu và ứng dụng**
 
-Sinh viên: **`<HỌ TÊN>`** · MSSV: **`<MSSV>`**
+Sinh viên: **Hoàng Yến Trang** · MSSV: **24127133**
 
 ---
 
