@@ -10,7 +10,7 @@
       "LR_iter": 218,
       "kNN_acc": 0.4856,
       "kNN_F1": 0.456,
-      "time_s": 1.2
+      "time_s": 1.3
     },
     {
       "cấu hình": "B1: + nội suy INTER_AREA",
@@ -30,7 +30,7 @@
       "LR_iter": 97,
       "kNN_acc": 0.4987,
       "kNN_F1": 0.4711,
-      "time_s": 2.4
+      "time_s": 2.8
     },
     {
       "cấu hình": "B3: + Z-score theo kênh",
@@ -40,7 +40,7 @@
       "LR_iter": 251,
       "kNN_acc": 0.4896,
       "kNN_F1": 0.4603,
-      "time_s": 3.7
+      "time_s": 4.4
     },
     {
       "cấu hình": "B4: + augmentation (pipeline)",
@@ -50,7 +50,7 @@
       "LR_iter": 266,
       "kNN_acc": 0.495,
       "kNN_F1": 0.4708,
-      "time_s": 11.0
+      "time_s": 11.2
     }
   ],
   "ablation_ofat": [
@@ -374,7 +374,7 @@
     0.04149999842047691,
     0.03849999979138374
   ],
-  "tsne_time_s": 32.1,
+  "tsne_time_s": 31.6,
   "pca_separability": {
     "silhouette PCA-2": -0.0446,
     "silhouette PCA-3": -0.0307,
@@ -421,7 +421,7 @@
       "std": 0.0089
     }
   ],
-  "edge_time_s": 17.5,
+  "edge_time_s": 19.8,
   "edge_anova": [
     {
       "phương pháp": "Sobel T=100",

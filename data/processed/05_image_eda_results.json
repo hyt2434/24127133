@@ -4,8 +4,12 @@
     "train": 14034,
     "test": 3000
   },
-  "read_time_s": 25.7,
+  "read_time_s": 30.7,
   "n_not_150x150": 55,
+  "not_150_height_range": [
+    72,
+    149
+  ],
   "pixel_stats_train": {
     "R": {
       "mean": 109.69638,

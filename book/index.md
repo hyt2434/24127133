@@ -25,7 +25,7 @@ Mục tiêu không dừng ở việc "làm sạch" dữ liệu. Mỗi kỹ thu�
 
 **Phần (a) — Chuỗi thời gian**
 1. {doc}`01_ts_eda`: xu hướng, mùa vụ, nhiễu; ACF/PACF; thống kê trượt.
-2. {doc}`02_ts_gaps_stationarity`: lấp khoảng trống (5 phương pháp, kèm phương pháp mở rộng dùng trạm lân cận); kiểm định ADF, KPSS, Phillips–Perron; log, Box–Cox, sai phân.
+2. {doc}`02_ts_gaps_stationarity`: lấp khoảng trống (4 phương pháp của đề, trong đó đa thức gồm bậc 2 và 3, kèm một phương pháp mở rộng dùng trạm lân cận); kiểm định ADF, KPSS, Phillips–Perron; log, Box–Cox, sai phân.
 3. {doc}`03_ts_decomposition_features_anomaly`: phân rã cộng, nhân và STL; đặc trưng chu kỳ, ngày lễ, cửa sổ trượt; phát hiện bất thường bằng 4 phương pháp.
 4. {doc}`04_ts_forecasting_granger`: ma trận đặc trưng nhân quả; Random Forest dự báo $t+1$ kèm ablation; Granger causality.
 

@@ -34,7 +34,7 @@ Cả đồ án tuân theo năm nguyên tắc. Đây cũng là tiêu chí để �
   - 15.43
   - 38.38
   - p ≈ 0
-  - **Tốt nhất trong 5 phương pháp của đề**
+  - **Tốt nhất trong 4 phương pháp của đề** (đa thức tính cả bậc 2 và 3)
 * - Polynomial (d=2)
   - 19.63
   - 42.20
@@ -57,7 +57,7 @@ Cả đồ án tuân theo năm nguyên tắc. Đây cũng là tiêu chí để �
   - Giảm RMSE 40% so với Linear ở kịch bản B
 ```
 
-**Kết luận.** Với khoảng trống ngắn và rải rác, nội suy tuyến tính là đủ, vì ρ(1) = 0.97 nên hai điểm kề nhau đã chứa gần hết thông tin. Với khoảng trống dài, mọi phương pháp chỉ dựa vào *thời gian* đều thất bại, và sai số của chúng *có hệ thống* (Ljung–Box bác bỏ). Chỉ thông tin *không gian* từ trạm lân cận (r = 0.96) mới khôi phục được động lực bên trong khoảng trống. Lựa chọn này quan trọng vì khoảng thiếu thực tế dài nhất kéo dài **343 giờ, rơi vào tháng 12**. Đây là tháng có tỉ lệ thiếu 12.4%, gấp 6–15 lần các tháng khác (χ², p ≈ 10⁻²⁸¹). Vì vậy cơ chế thiếu **không phải MCAR**.
+**Kết luận.** Với khoảng trống ngắn và rải rác, nội suy tuyến tính là đủ, vì ρ(1) = 0.97 nên hai điểm kề nhau đã chứa gần hết thông tin. Với khoảng trống dài, mọi phương pháp chỉ dựa vào *thời gian* đều thất bại, và sai số của chúng *có hệ thống* (Ljung–Box bác bỏ). Chỉ thông tin *không gian* từ trạm lân cận (r = 0.96) mới khôi phục được động lực bên trong khoảng trống. Lựa chọn này quan trọng vì khoảng thiếu thực tế dài nhất kéo dài **343 giờ (17–31/12/2014)**, và 5 đoạn dài từ 24 giờ trở lên chiếm 52% số giờ thiếu. Đây là sự cố thiết bị: cả 6 chất ô nhiễm cùng mất dữ liệu trong khi các biến khí tượng vẫn đủ, và các trạm khác vẫn đo bình thường. Ở mức từng giờ, cơ chế thiếu **không phải MCAR** vì các giờ thiếu dồn thành khối. Tuy nhiên tháng 12 thiếu nhiều (12.4%) chỉ do riêng năm 2014 (các năm khác 0.1–1.2%), nên đây không phải quy luật theo mùa: χ² cho p ≈ 10⁻²⁸¹ nhưng Cramér's V chỉ 0.196, và giảm còn 0.082 khi bỏ đoạn 343 giờ. Cũng không có dấu hiệu MNAR, vì lúc trạm hỏng thì trạm lân cận đo mức ô nhiễm thấp hơn trung bình.
 
 ### 2.2. Tính dừng và phép biến đổi
 
@@ -184,6 +184,7 @@ Kết luận chung: các lớp này **chồng lấn về ngữ nghĩa** (sông b
 **(1) Ý nghĩa thống kê không phải là ý nghĩa thực tế.** Khi $n$ lớn, p-value gần như luôn nhỏ:
 
 * mất cân bằng lớp 1.15 lần vẫn cho χ² có ý nghĩa;
+* χ² giữa trạng thái thiếu và tháng cho p ≈ 10⁻²⁸¹, nhưng Cramér's V chỉ 0.196 và con số này đến gần hết từ một sự cố;
 * hiệu ứng cuối tuần lên PM2.5 (61 so với 58 µg/m³) vẫn có p < 10⁻⁴;
 * với 35 000 điểm, PACF có hàng chục trễ "có ý nghĩa".
 
@@ -234,7 +235,7 @@ Không tồn tại một pipeline "tốt nhất" tách rời khỏi mô hình.
 | Hạn chế | Ảnh hưởng | Hướng khắc phục |
 |---|---|---|
 | Chỉ dùng một trạm làm chuỗi mục tiêu | Kết luận chưa được kiểm chứng trên các trạm khác | Lặp lại pipeline cho 12 trạm; dùng mô hình không gian–thời gian |
-| Khoảng trống nhân tạo là MCAR, trong khi khoảng thiếu thật tập trung vào tháng 12 (MAR theo thời gian) | Sai số lấp thực tế có thể lớn hơn ước lượng | Mô phỏng khoảng trống theo đúng phân phối của khoảng thiếu thật (theo tháng, theo độ dài) |
+| Khoảng trống nhân tạo là MCAR, trong khi khoảng thiếu thật dồn thành các khối dài do sự cố thiết bị | Sai số lấp thực tế có thể lớn hơn ước lượng | Mô phỏng khoảng trống theo đúng phân phối độ dài của các khối thiếu thật |
 | Bất thường không có nhãn thật | Không tính được precision/recall | Đối chiếu nhật ký sự kiện, PM10 và các trạm lân cận để gán nhãn một phần |
 | Granger tuyến tính, độ phân giải ngày | Bỏ sót tác động phi tuyến và tác động trong ngày | Granger phi tuyến, transfer entropy, hoặc VAR theo giờ có mùa vụ |
 | Ablation ảnh dùng mẫu con 6 000 ảnh và bộ phân loại đơn giản | Kết luận về augmentation và resize *chỉ đúng với mô hình tuyến tính và k-NN* | Lặp lại với CNN nhỏ, nơi augmentation và độ phân giải được kỳ vọng có tác dụng |

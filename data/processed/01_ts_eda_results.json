@@ -20,6 +20,22 @@
   "pm25_gap_count": 209,
   "pm25_gap_len_max_h": 343,
   "pm25_gap_len_median_h": 1.0,
+  "pm25_longest_gap": [
+    "2014-12-17 10:00:00",
+    "2014-12-31 16:00:00"
+  ],
+  "co_missing_when_pm25_missing": {
+    "PM10": 0.766,
+    "SO2": 0.706,
+    "NO2": 0.714,
+    "CO": 0.715,
+    "O3": 0.705,
+    "TEMP": 0.0,
+    "PRES": 0.0,
+    "DEWP": 0.0,
+    "RAIN": 0.0,
+    "WSPM": 0.0
+  },
   "hour_profile_peak": 0,
   "hour_profile_min": 16,
   "hour_profile_amplitude": 16.413401442307688,
@@ -36,6 +52,24 @@
   },
   "skewness_hourly": 1.9660679396858887,
   "cv_hourly": 0.9922932286954435,
+  "hour_profile_values": {
+    "0h": 92.3,
+    "16h": 75.89
+  },
+  "dow_mean": {
+    "0": 75.1,
+    "1": 80.86,
+    "2": 81.17,
+    "3": 82.04,
+    "4": 85.64,
+    "5": 90.86,
+    "6": 83.59
+  },
+  "dow_kruskal": {
+    "H": 76.37377573451015,
+    "p": 2.0006890446765252e-14,
+    "epsilon2": 0.002237207092814756
+  },
   "spearman_with_pm25": {
     "PM10": 0.895,
     "SO2": 0.475,

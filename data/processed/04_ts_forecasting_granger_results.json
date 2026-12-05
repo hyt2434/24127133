@@ -34,7 +34,7 @@
       "MAE": 10.4269,
       "RMSE": 18.6238,
       "n_features": 2.0,
-      "fit_s": 0.6
+      "fit_s": 0.7
     },
     {
       "config": "RF: + thống kê trượt",
@@ -48,21 +48,21 @@
       "MAE": 10.1857,
       "RMSE": 18.4286,
       "n_features": 28.0,
-      "fit_s": 3.2
+      "fit_s": 3.8
     },
     {
       "config": "RF: + phân rã (nhân quả)",
       "MAE": 10.0807,
       "RMSE": 18.3209,
       "n_features": 36.0,
-      "fit_s": 4.8
+      "fit_s": 5.3
     },
     {
       "config": "RF: + ngoại sinh (đầy đủ)",
       "MAE": 9.7347,
       "RMSE": 17.8387,
       "n_features": 48.0,
-      "fit_s": 6.1
+      "fit_s": 6.7
     },
     {
       "config": "RF đầy đủ, mục tiêu Box–Cox",
@@ -181,6 +181,24 @@
       "p-value": 0.02461
     }
   },
+  "imputed_lag_check": [
+    {
+      "tập đánh giá": "toàn bộ tập test",
+      "số hàng": 8579,
+      "RF đầy đủ": 17.8387,
+      "RF chỉ trễ": 18.6238,
+      "Persistence": 19.1442,
+      "cải thiện so với persistence (%)": 6.8194
+    },
+    {
+      "tập đánh giá": "bỏ hàng có lag_1 hoặc lag_2 là giá trị lấp",
+      "số hàng": 8445,
+      "RF đầy đủ": 17.8975,
+      "RF chỉ trễ": 18.6846,
+      "Persistence": 19.2006,
+      "cải thiện so với persistence (%)": 6.7868
+    }
+  ],
   "granger_stationarity": [
     {
       "biến": "PM2.5",
